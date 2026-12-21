@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>🔥 Analysis Result</h1>
+
+<img src="/uploads/{{filename}}" width="300">
+
+<h2>{{prediction}}</h2>
+<h2>{{risk_level}}</h2>
+
+<h3>📍 {{state}}</h3>
+
+<p>🌡 Temperature: {{temperature}}</p>
+<p>💧 Humidity: {{humidity}}</p>
+<p>🌬 Wind: {{wind}}</p>
+
+<hr>
+
+<h2>📊 Statistics</h2>
+<p>Active Fires: {{active_fires}}</p>
+<p>Acres Burned: {{acres_burned}}</p>
+<p>Containment %: {{avg_contained}}</p>
+
+<hr>
+
+<h2>🔥 District-wise Fires</h2>
+<ul>
+{% for key, value in district_counts.items() %}
+    <li>{{key}} : {{value}}</li>
+{% endfor %}
+</ul>
+
+</body>
+</html>
